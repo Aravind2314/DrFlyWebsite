@@ -1,0 +1,291 @@
+/* =========================================================
+   ✅ GLOBAL RESET + VARIABLES
+=========================================================*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: 250ms ease-in-out;
+}
+
+@font-face {
+  font-family: ProductSans;
+  src: url(../assets/fonts/ProductSansRegular.ttf);
+}
+
+:root {
+  --bg-grad: linear-gradient(to left, orange, black, lightslategray);
+  --accent: orange;
+  --card: rgba(255,255,255,0.12);
+  --shadow: 0 6px 18px rgba(0,0,0,0.38);
+  --radius: 16px;
+  --max-width: 1100px;
+}
+
+html, body {
+  overflow-x: hidden;
+  font-family: ProductSans, Arial, sans-serif;
+  color: #fff;
+  background: var(--bg-grad);
+}
+
+/* =========================================================
+   ✅ HEADER
+=========================================================*/
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 140px;
+  padding: 10px 20px;
+  background: rgba(245,245,245,0.12);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1000;
+}
+
+.header-spacer {
+  height: 140px;
+}
+
+.logo-wrap {
+  width: clamp(70px, 9vw, 120px);
+  height: clamp(70px, 9vw, 120px);
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.logo-wrap img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+}
+
+.brand {
+  font-weight: 900;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  white-space: nowrap;
+}
+
+.dr-text {
+  color: var(--accent);
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+/* NAV */
+.nav-toggle { display: none; }
+
+.hamburger {
+  font-size: 26px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.nav {
+  position: absolute;
+  top: 140px;
+  left: 0; right: 0;
+  display: none;
+  background: rgba(0,0,0,0.6);
+}
+
+.nav-toggle:checked ~ .nav {
+  display: block;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav a {
+  display: block;
+  padding: 14px 18px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+/* Desktop Nav */
+@media (min-width: 960px) {
+  .hamburger { display: none; }
+  .nav {
+    position: static;
+    background: transparent;
+    display: block;
+    margin-left: auto;
+  }
+  .nav ul {
+    flex-direction: row;
+    gap: 12px;
+  }
+  .nav a {
+    border-radius: 8px;
+  }
+}
+
+/* =========================================================
+   ✅ SECTION GLOBAL
+=========================================================*/
+section {
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  margin-bottom: 20px;
+}
+
+.section-text {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 20px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   ✅ ABOUT SECTION
+=========================================================*/
+.about-section {
+  max-width: var(--max-width);
+  margin: auto;
+  padding: 32px 20px;
+  text-align: justify;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.about-section p {
+  margin-bottom: 18px;
+}
+
+/* =========================================================
+   ✅ MISSION + VISION
+=========================================================*/
+.mv-wrapper {
+  max-width: var(--max-width);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+  gap: 22px;
+  place-items: center;
+}
+
+.mv-box {
+  background: var(--card);
+  text-align: center;
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.mv-box:hover {
+  transform: translateY(-6px);
+}
+
+/* =========================================================
+   ✅ TEAM
+=========================================================*/
+.team-grid {
+  max-width: var(--max-width);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap: 26px;
+  place-items: center;
+}
+
+.team-person {
+  text-align: center;
+}
+
+.team-person img {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid rgba(255,255,255,0.6);
+  box-shadow: var(--shadow);
+}
+
+.team-person h4 {
+  margin-top: 14px;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.team-person p {
+  font-size: 1.1rem;
+  opacity: 0.85;
+}
+
+/* =========================================================
+   ✅ INVESTORS
+=========================================================*/
+.investors {
+  max-width: var(--max-width);
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.inv-logo {
+  width: 180px;
+  height: 100px;
+  object-fit: contain;
+  background: rgba(255,255,255,0.15);
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.28);
+  box-shadow: var(--shadow);
+}
+
+/* =========================================================
+   ✅ TIMELINE
+=========================================================*/
+.timeline {
+  max-width: 800px;
+  margin: auto;
+  display: grid;
+  gap: 18px;
+}
+
+.tl-item {
+  text-align: center;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+/* =========================================================
+   ✅ FOOTER
+=========================================================*/
+.footer {
+  text-align: center;
+  background: rgba(0,0,0,0.3);
+  padding: 16px;
+  margin-top: 30px;
+}
+
+/* =========================================================
+   ✅ 4K SUPPORT
+=========================================================*/
+@media (min-width: 2000px) {
+  :root { --max-width: 1600px; }
+  body { font-size: 1.25rem; }
+}
